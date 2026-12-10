@@ -92,3 +92,30 @@ This repository is an independent technical case study created to demonstrate se
 **Focus:** Full-Stack Development  
 **Repository:** Portfolio Case Study  
 **Source Code:** Private / Not Publicly Available
+
+
+## System Architecture
+
+The following diagram illustrates the high-level architecture and main components of the platform.
+
+```mermaid
+flowchart TD
+    A["Customer / Admin"] --> B["React + TypeScript Frontend"]
+
+    B --> C["Node.js + Hono API"]
+
+    C --> D["Drizzle ORM"]
+    D --> E[("MySQL Database")]
+
+    C --> F["PDF Generation"]
+    C --> G["Email Outbox"]
+
+    G --> H["Background Email Consumer"]
+    H --> I["Email Delivery"]
+
+    style A fill:#e0e7ff,stroke:#6366f1,color:#1e1b4b
+    style E fill:#d1fae5,stroke:#059669,color:#064e3b
+</mermaid>
+```
+
+
